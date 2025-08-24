@@ -1,0 +1,17 @@
+config:
+  target: "http://127.0.0.1:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 200
+  defaults:
+    headers:
+      Content-Type: application/json
+scenarios:
+  - name: payments-idempotent
+    flow:
+      - post:
+          url: "/payments"
+          headers:
+            Idempotency-Key: "{{ $randomString() }}"
+          json:
+            amount: 99

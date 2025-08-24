@@ -1,0 +1,52 @@
+{
+  "name": "@geekyvishal/idempotency-key-middleware",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Fintech-grade idempotency middleware for Express/Fastify with Redis/Postgres adapters.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --loader ts-node/esm examples/express-app.ts",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "bench:auto": "node bench/autocannon.js",
+    "bench:artillery": "artillery run bench/artillery.yml"
+  },
+  "keywords": [
+    "idempotency",
+    "express",
+    "fastify",
+    "redis",
+    "postgres",
+    "fintech",
+    "middleware"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "express": ">=4",
+    "fastify": ">=4"
+  },
+  "dependencies": {
+    "debug": "^4.3.4",
+    "undici": "^6.19.8"
+  },
+  "optionalDependencies": {
+    "pg": "^8.11.5",
+    "redis": "^4.6.13"
+  },
+  "devDependencies": {
+    "@types/debug": "^4.1.12",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^22.7.4",
+    "@types/pg": "^8.15.5",
+    "artillery": "^2.0.0-33",
+    "autocannon": "^8.0.0",
+    "express": "^4.21.2",
+    "fastify": "^4.26.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}
