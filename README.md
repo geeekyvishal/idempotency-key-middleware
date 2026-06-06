@@ -26,6 +26,9 @@ The middleware intercepts incoming `POST` or `PATCH` requests and uses a combina
 3.  **Duplicate Request**: If another request arrives with the same key, the middleware immediately returns the cached response from storage without ever hitting your business logic again.
 4.  **Conflict Handling**: If a request arrives with a key that has already been used but with a different request fingerprint (e.g., a different request body), it is rejected with a `409 Conflict` error to prevent accidental misuse of the key.
 
+<img width="863" height="780" alt="image" src="https://github.com/user-attachments/assets/13fa90ab-f103-4176-98fc-07486b980b7e" />
+
+
 ---
 
 ## Core Features
